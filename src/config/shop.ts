@@ -8,7 +8,7 @@ import type { RoomConfig } from '../types/shop';
  * et l'agencement des 4 salles thématiques.
  */
 export const SHOP_CONFIG = {
-  nom: '---__-JE NE SAIS PAS QUOI PRENDRE-__---',
+  nom: "L'Arbre Blanc",
   slogan: "Objets choisis, rêves d'ambiance",
   langue: 'fr',
 

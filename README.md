@@ -1,4 +1,4 @@
-# Template Boutique Virtuelle 3D — `---__-JE NE SAIS PAS QUOI PRENDRE-__---`
+# Template Boutique Virtuelle 3D — `L'Arbre Blanc`
 
 Galerie e-commerce 3D immersive, responsive et optimisée mobile d'abord, construite avec React, TypeScript, Tailwind CSS, Three.js (`@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing`) et Framer Motion.
 
