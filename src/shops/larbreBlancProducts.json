@@ -6,7 +6,7 @@
     "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3EBDD'/%3E%3Cstop offset='100%25' stop-color='%23E3D5BE'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='42%25' r='38%25'%3E%3Cstop offset='0%25' stop-color='%23FFF8EB' stop-opacity='0.95'/%3E%3Cstop offset='100%25' stop-color='%23C8A96A' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23bg)'/%3E%3Ccircle cx='200' cy='210' r='160' fill='url(%23glow)'/%3E%3Cellipse cx='200' cy='385' rx='75' ry='14' fill='%2314110F' opacity='0.12'/%3E%3Cpath d='M168 380 L176 235 L224 235 L232 380 Z' fill='%23FAF6EE' stroke='%23C8A96A' stroke-width='2.5'/%3E%3Cpath d='M100 235 C100 140 300 140 300 235 Z' fill='%23FFFDF9' stroke='%23C8A96A' stroke-width='3'/%3E%3Cline x1='155' y1='380' x2='245' y2='380' stroke='%23C8A96A' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E",
     "descriptionCourte": "Diffuseur en verre opalin soufflé bouche posé sur un fût en marbre veiné, offrant une lueur chaude à 2700K.",
     "prixIndicatif": "118 €",
-    "lienAffiliation": "https://www.amazon.fr/s?k=lampe+champignon+verre+opalin&tag=votretag-21",
+    "lienAffiliation": "https://www.amazon.fr/s?k=lampe+champignon+verre+opalin&tag=larbreblanc-21",
     "position3D": [-3.0, 0, -17.8],
     "typeFormeRepli": "lampe"
   },
@@ -17,7 +17,7 @@
     "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2314110F'/%3E%3Cstop offset='100%25' stop-color='%232B231E'/%3E%3C/linearGradient%3E%3CradialGradient id='flame' cx='50%25' cy='32%25' r='30%25'%3E%3Cstop offset='0%25' stop-color='%23FFE8B3' stop-opacity='0.8'/%3E%3Cstop offset='100%25' stop-color='%23C8A96A' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23bg)'/%3E%3Ccircle cx='200' cy='155' r='120' fill='url(%23flame)'/%3E%3Cpath d='M130 375 V255 A70 70 0 0 1 270 255 V375' fill='none' stroke='%23C8A96A' stroke-width='14' stroke-linecap='round'/%3E%3Crect x='188' y='195' width='24' height='115' rx='4' fill='%23F3EBDD'/%3E%3Cpath d='M200 148 C210 165 212 182 200 190 C188 182 190 165 200 148 Z' fill='%23F5C97B'/%3E%3Crect x='110' y='370' width='180' height='16' rx='6' fill='%23C8A96A'/%3E%3C/svg%3E",
     "descriptionCourte": "Double arche géométrique en laiton massif brossé accueillant une chandelle de cire d'abeille naturelle.",
     "prixIndicatif": "54 €",
-    "lienAffiliation": "https://www.amazon.fr/s?k=bougeoir+laiton+arche+design&tag=votretag-21",
+    "lienAffiliation": "https://www.amazon.fr/s?k=bougeoir+laiton+arche+design&tag=larbreblanc-21",
     "position3D": [0, 0, -19.2],
     "typeFormeRepli": "lampe"
   },
@@ -28,7 +28,7 @@
     "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E8C4C4'/%3E%3Cstop offset='100%25' stop-color='%23F3EBDD'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23bg)'/%3E%3Cellipse cx='200' cy='400' rx='85' ry='14' fill='%2314110F' opacity='0.14'/%3E%3Crect x='155' y='360' width='90' height='28' rx='10' fill='%2314110F'/%3E%3Cpath d='M120 355 L145 145 L255 145 L280 355 Z' fill='%23FFFDF8' stroke='%23C8A96A' stroke-width='2.5'/%3E%3Cline x1='165' y1='145' x2='152' y2='355' stroke='%23E3D5BE' stroke-width='2'/%3E%3Cline x1='200' y1='145' x2='200' y2='355' stroke='%23E3D5BE' stroke-width='2'/%3E%3Cline x1='235' y1='145' x2='248' y2='355' stroke='%23E3D5BE' stroke-width='2'/%3E%3Cpath d='M165 145 C165 110 235 110 235 145' fill='none' stroke='%23C8A96A' stroke-width='4'/%3E%3C/svg%3E",
     "descriptionCourte": "Abat-jour plissé façon papier washi sur socle en noyer noirci, rechargeable par USB-C avec variateur tactile.",
     "prixIndicatif": "76 €",
-    "lienAffiliation": "https://www.amazon.fr/s?k=lampe+sans+fil+abat+jour+plisse&tag=votretag-21",
+    "lienAffiliation": "https://www.amazon.fr/s?k=lampe+sans+fil+abat+jour+plisse&tag=larbreblanc-21",
     "position3D": [3.0, 0, -17.8],
     "typeFormeRepli": "lampe"
   },
@@ -39,7 +39,7 @@
     "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3EBDD'/%3E%3Cstop offset='100%25' stop-color='%23DFD2BC'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23bg)'/%3E%3Cellipse cx='200' cy='390' rx='70' ry='12' fill='%2314110F' opacity='0.14'/%3E%3Ccircle cx='200' cy='265' r='110' fill='none' stroke='%23FAF4E8' stroke-width='46'/%3E%3Ccircle cx='200' cy='265' r='110' fill='none' stroke='%23C8A96A' stroke-width='2'/%3E%3Crect x='178' y='118' width='44' height='40' rx='6' fill='%23FAF4E8' stroke='%23C8A96A' stroke-width='2'/%3E%3C/svg%3E",
     "descriptionCourte": "Vase sculptural en grès chamotté mat couleur craie, cuit à haute température avec col minimaliste.",
     "prixIndicatif": "62 €",
-    "lienAffiliation": "https://www.amazon.fr/s?k=vase+anneau+ceramique+beige&tag=votretag-21",
+    "lienAffiliation": "https://www.amazon.fr/s?k=vase+anneau+ceramique+beige&tag=larbreblanc-21",
     "position3D": [17.8, 0, -3.0],
     "typeFormeRepli": "vase"
   },
@@ -50,7 +50,7 @@
     "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23231D19'/%3E%3Cstop offset='100%25' stop-color='%2314110F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23bg)'/%3E%3Cellipse cx='200' cy='280' rx='125' ry='55' fill='%23E3D5BE' stroke='%23C8A96A' stroke-width='3'/%3E%3Cellipse cx='200' cy='270' rx='102' ry='38' fill='%23D2C1A5'/%3E%3Ccircle cx='165' cy='268' r='16' fill='%23C8A96A'/%3E%3Ccircle cx='222' cy='274' r='12' fill='%23E8C4C4'/%3E%3C/svg%3E",
     "descriptionCourte": "Coupelle taillée dans un bloc de travertin italien non rebouché, aux pores naturels uniques.",
     "prixIndicatif": "48 €",
-    "lienAffiliation": "https://www.amazon.fr/s?k=coupelle+travertin+naturel&tag=votretag-21",
+    "lienAffiliation": "https://www.amazon.fr/s?k=coupelle+travertin+naturel&tag=larbreblanc-21",
     "position3D": [19.2, 0, 0],
     "typeFormeRepli": "sculpture"
   },
@@ -61,7 +61,7 @@
     "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3EBDD'/%3E%3Cstop offset='100%25' stop-color='%23E8C4C4' stop-opacity='0.5'/%3E%3C/linearGradient%3E%3ClinearGradient id='glass' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D8A866' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%239C6D34' stop-opacity='0.95'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23bg)'/%3E%3Cellipse cx='200' cy='395' rx='75' ry='12' fill='%2314110F' opacity='0.12'/%3E%3Cpath d='M168 135 H232 L222 205 L268 375 H132 L178 205 Z' fill='url(%23glass)' stroke='%23C8A96A' stroke-width='2'/%3E%3Ccircle cx='200' cy='115' r='22' fill='%23E8C4C4' opacity='0.88' stroke='%23C8A96A' stroke-width='2'/%3E%3C/svg%3E",
     "descriptionCourte": "Carafe en verre borosilicate ambré coiffée d'un bouchon sphérique rose poudré formant verre d'appoint.",
     "prixIndicatif": "39 €",
-    "lienAffiliation": "https://www.amazon.fr/s?k=carafe+verre+ambre+bouchon+sphere&tag=votretag-21",
+    "lienAffiliation": "https://www.amazon.fr/s?k=carafe+verre+ambre+bouchon+sphere&tag=larbreblanc-21",
     "position3D": [17.8, 0, 3.0],
     "typeFormeRepli": "vase"
   },
@@ -72,7 +72,7 @@
     "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3EBDD'/%3E%3Cstop offset='100%25' stop-color='%23EFE0DC'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23bg)'/%3E%3Cellipse cx='200' cy='395' rx='65' ry='10' fill='%2314110F' opacity='0.12'/%3E%3Cpath d='M200 245 Q235 160 228 95' fill='none' stroke='%23C8A96A' stroke-width='3'/%3E%3Cellipse cx='226' cy='115' rx='18' ry='10' transform='rotate(-25 226 115)' fill='%23F3EBDD' stroke='%23C8A96A' stroke-width='2'/%3E%3Cpath d='M160 390 C140 315 165 255 186 240 H214 C235 255 260 315 240 390 Z' fill='%23E8C4C4' stroke='%23C8A96A' stroke-width='2.5'/%3E%3C/svg%3E",
     "descriptionCourte": "Vase soliflore en porcelaine mate teintée dans la masse, pensé pour une branche de lunaria ou d'olivier.",
     "prixIndicatif": "44 €",
-    "lienAffiliation": "https://www.amazon.fr/s?k=vase+soliflore+porcelaine+rose+poudre&tag=votretag-21",
+    "lienAffiliation": "https://www.amazon.fr/s?k=vase+soliflore+porcelaine+rose+poudre&tag=larbreblanc-21",
     "position3D": [-17.8, 0, 3.0],
     "typeFormeRepli": "vase"
   },
@@ -83,7 +83,7 @@
     "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%231D1916'/%3E%3Cstop offset='100%25' stop-color='%2314110F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23bg)'/%3E%3Cline x1='190' y1='215' x2='158' y2='105' stroke='%23C8A96A' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='200' y1='215' x2='200' y2='95' stroke='%23C8A96A' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='210' y1='215' x2='242' y2='110' stroke='%23C8A96A' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='145' y='215' width='110' height='155' rx='18' fill='%23F3EBDD' stroke='%23C8A96A' stroke-width='3'/%3E%3Crect x='172' y='265' width='56' height='56' rx='6' fill='none' stroke='%2314110F' stroke-width='1.5'/%3E%3C/svg%3E",
     "descriptionCourte": "Flacon apothicaire en céramique émaillée avec bâtonnets de rotin noir et notes de cèdre blanc et figue.",
     "prixIndicatif": "58 €",
-    "lienAffiliation": "https://www.amazon.fr/s?k=diffuseur+parfum+interieur+ceramique+cedre&tag=votretag-21",
+    "lienAffiliation": "https://www.amazon.fr/s?k=diffuseur+parfum+interieur+ceramique+cedre&tag=larbreblanc-21",
     "position3D": [-19.2, 0, 0],
     "typeFormeRepli": "diffuseur"
   },
@@ -94,7 +94,7 @@
     "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23EAE0CF'/%3E%3Cstop offset='100%25' stop-color='%23F3EBDD'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23bg)'/%3E%3Crect x='95' y='85' width='210' height='310' fill='%23FAF6EE' stroke='%23C8A96A' stroke-width='8'/%3E%3Cpath d='M200 340 C200 265 200 185 200 140' stroke='%2314110F' stroke-width='2.5' fill='none'/%3E%3Cellipse cx='170' cy='215' rx='26' ry='12' transform='rotate(-35 170 215)' fill='%23E8C4C4'/%3E%3Cellipse cx='230' cy='195' rx='26' ry='12' transform='rotate(35 230 195)' fill='%23C8A96A' opacity='0.7'/%3E%3Cellipse cx='172' cy='275' rx='24' ry='11' transform='rotate(-30 172 275)' fill='%23C8A96A' opacity='0.7'/%3E%3Cellipse cx='228' cy='255' rx='24' ry='11' transform='rotate(30 228 255)' fill='%23E8C4C4'/%3E%3C/svg%3E",
     "descriptionCourte": "Composition botanique pressée sous double verre flottant avec cadre fin en laiton vieilli.",
     "prixIndicatif": "68 €",
-    "lienAffiliation": "https://www.amazon.fr/s?k=cadre+herbier+laiton+double+verre&tag=votretag-21",
+    "lienAffiliation": "https://www.amazon.fr/s?k=cadre+herbier+laiton+double+verre&tag=larbreblanc-21",
     "position3D": [-17.8, 0, -3.0],
     "typeFormeRepli": "cadre"
   },
@@ -105,7 +105,7 @@
     "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3EBDD'/%3E%3Cstop offset='100%25' stop-color='%23E3D5BE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23bg)'/%3E%3Cellipse cx='200' cy='390' rx='80' ry='12' fill='%2314110F' opacity='0.14'/%3E%3Crect x='115' y='135' width='170' height='245' rx='85' fill='%2314110F' stroke='%23C8A96A' stroke-width='4'/%3E%3Ccircle cx='200' cy='220' r='44' fill='none' stroke='%23C8A96A' stroke-width='2' stroke-dasharray='4 4'/%3E%3Ccircle cx='200' cy='310' r='22' fill='%23C8A96A' opacity='0.85'/%3E%3C/svg%3E",
     "descriptionCourte": "Enceinte acoustique habillée de laine tissée acoustique et cadran rotatif en aluminium anodisé doré.",
     "prixIndicatif": "189 €",
-    "lienAffiliation": "https://www.amazon.fr/s?k=enceinte+design+tissu+minimaliste&tag=votretag-21",
+    "lienAffiliation": "https://www.amazon.fr/s?k=enceinte+design+tissu+minimaliste&tag=larbreblanc-21",
     "position3D": [3.0, 0, 17.8],
     "typeFormeRepli": "sculpture"
   },
@@ -116,7 +116,7 @@
     "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2314110F'/%3E%3Cstop offset='100%25' stop-color='%23251F1B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23bg)'/%3E%3Crect x='75' y='125' width='250' height='250' rx='18' fill='%23F3EBDD' stroke='%23C8A96A' stroke-width='3'/%3E%3Ccircle cx='185' cy='250' r='82' fill='%2314110F'/%3E%3Ccircle cx='185' cy='250' r='55' fill='none' stroke='%23332C27' stroke-width='2'/%3E%3Ccircle cx='185' cy='250' r='24' fill='%23E8C4C4'/%3E%3Ccircle cx='185' cy='250' r='5' fill='%23C8A96A'/%3E%3Cpath d='M288 165 L288 265 L245 295' fill='none' stroke='%23C8A96A' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E",
     "descriptionCourte": "Tourne-disque à entraînement par courroie silencieux sur châssis laqué beige crème et bras en laiton.",
     "prixIndicatif": "249 €",
-    "lienAffiliation": "https://www.amazon.fr/s?k=platine+vinyle+design+beige&tag=votretag-21",
+    "lienAffiliation": "https://www.amazon.fr/s?k=platine+vinyle+design+beige&tag=larbreblanc-21",
     "position3D": [0, 0, 19.2],
     "typeFormeRepli": "horloge"
   },
@@ -127,7 +127,7 @@
     "image": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23E8C4C4' stop-opacity='0.6'/%3E%3Cstop offset='100%25' stop-color='%23F3EBDD'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='400' height='500' fill='url(%23bg)'/%3E%3Cellipse cx='200' cy='395' rx='75' ry='12' fill='%2314110F' opacity='0.14'/%3E%3Crect x='145' y='355' width='110' height='30' rx='6' fill='%2314110F'/%3E%3Ccircle cx='200' cy='240' r='108' fill='%23FAF6EE' stroke='%23C8A96A' stroke-width='10'/%3E%3Cline x1='200' y1='240' x2='200' y2='172' stroke='%2314110F' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='200' y1='240' x2='248' y2='240' stroke='%23C8A96A' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='200' cy='240' r='6' fill='%2314110F'/%3E%3C/svg%3E",
     "descriptionCourte": "Mouvement à balayage continu sans tic-tac, cadran en céramique ivoire et lunette dorée satinée.",
     "prixIndicatif": "84 €",
-    "lienAffiliation": "https://www.amazon.fr/s?k=horloge+table+silencieuse+laiton&tag=votretag-21",
+    "lienAffiliation": "https://www.amazon.fr/s?k=horloge+table+silencieuse+laiton&tag=larbreblanc-21",
     "position3D": [-3.0, 0, 17.8],
     "typeFormeRepli": "horloge"
   }

@@ -1,8 +1,9 @@
-import { ExternalLink } from 'lucide-react';
-import { SHOP_CONFIG } from '../../config/shop';
-import type { NavigationViewId, Product } from '../../types/shop';
+import { ExternalLink, MessageCircle } from 'lucide-react';
+import { resolveProductAction } from '../engine/actionLinks';
+import type { NavigationViewId, Product, ShopDefinition } from '../types/shop';
 
 interface FallbackGallery2DProps {
+  shop: ShopDefinition;
   products: Product[];
   activeView: NavigationViewId;
   onSelectView: (view: NavigationViewId) => void;
@@ -14,6 +15,7 @@ interface FallbackGallery2DProps {
  * affichée automatiquement si WebGL n'est pas disponible sur l'appareil.
  */
 export function FallbackGallery2D({
+  shop,
   products,
   activeView,
   onSelectView,
@@ -24,45 +26,47 @@ export function FallbackGallery2D({
       ? products
       : products.filter((p) => p.salle === activeView);
 
-  const activeRoom = SHOP_CONFIG.salles.find((s) => s.id === activeView);
+  const activeRoom = shop.salles.find((s) => s.id === activeView);
+  const hasAffiliation = visibleProducts.some((p) =>
+    p.actions.some((a) => a.type === 'affiliation'),
+  );
 
   return (
-    <main className="min-h-screen bg-[#F3EBDD] px-4 pb-32 pt-24 text-[#14110F] sm:px-8">
+    <main className="min-h-screen bg-cream px-4 pb-32 pt-24 text-velvet sm:px-8">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-8 border-b border-[#14110F]/12 pb-6 text-center">
-          <p className="text-xs font-medium uppercase tracking-widest text-[#14110F]/60">
+        <div className="mb-8 border-b border-velvet/12 pb-6 text-center">
+          <p className="text-xs font-medium uppercase tracking-widest text-velvet/60">
             Galerie accessible 2D
           </p>
           <h1 className="font-editorial mt-2 text-3xl font-semibold sm:text-5xl">
-            {activeRoom ? activeRoom.nom : SHOP_CONFIG.nom}
+            {activeRoom ? activeRoom.nom : shop.nom}
           </h1>
-          <p className="font-editorial mx-auto mt-2 max-w-2xl text-lg italic text-[#14110F]/75">
-            {activeRoom ? activeRoom.description : SHOP_CONFIG.slogan}
+          <p className="font-editorial mx-auto mt-2 max-w-2xl text-lg italic text-velvet/75">
+            {activeRoom ? activeRoom.description : shop.slogan}
           </p>
         </div>
 
-        {/* Sélecteur rapide de salle en haut de grille */}
         <div className="mb-8 flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
             onClick={() => onSelectView('accueil')}
             className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
               activeView === 'accueil' || activeView === 'tous'
-                ? 'bg-[#14110F] text-[#F3EBDD]'
-                : 'bg-[#EAE0CF] text-[#14110F] hover:bg-[#DFD2BC]'
+                ? 'bg-velvet text-cream'
+                : 'bg-sand text-velvet hover:bg-stone'
             }`}
           >
             Toutes les pièces
           </button>
-          {SHOP_CONFIG.salles.map((s) => (
+          {shop.salles.map((s) => (
             <button
               key={s.id}
               type="button"
               onClick={() => onSelectView(s.id)}
               className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
                 activeView === s.id
-                  ? 'bg-[#14110F] text-[#F3EBDD]'
-                  : 'bg-[#EAE0CF] text-[#14110F] hover:bg-[#DFD2BC]'
+                  ? 'bg-velvet text-cream'
+                  : 'bg-sand text-velvet hover:bg-stone'
               }`}
             >
               {s.nom}
@@ -72,16 +76,22 @@ export function FallbackGallery2D({
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visibleProducts.map((product) => {
-            const room = SHOP_CONFIG.salles.find((s) => s.id === product.salle);
+            const room = shop.salles.find((s) => s.id === product.salle);
+            const primaryAction = product.actions[0]
+              ? resolveProductAction(product.actions[0], product, shop.textes)
+              : null;
+            const ActionIcon =
+              primaryAction?.kind === 'whatsapp' ? MessageCircle : ExternalLink;
+
             return (
               <article
                 key={product.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[#C8A96A]/35 bg-[#FAF6EE] shadow-sm"
+                className="flex flex-col overflow-hidden rounded-2xl border border-gold/35 bg-cream shadow-sm"
               >
                 <button
                   type="button"
                   onClick={() => onSelectProduct(product)}
-                  className="aspect-[4/5] w-full overflow-hidden bg-[#EAE0CF] text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#C8A96A]"
+                  className="aspect-[4/5] w-full overflow-hidden bg-sand text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-gold"
                 >
                   <img
                     src={product.image}
@@ -92,7 +102,7 @@ export function FallbackGallery2D({
                 </button>
 
                 <div className="flex flex-1 flex-col p-5">
-                  <div className="text-xs font-medium text-[#14110F]/60">
+                  <div className="text-xs font-medium text-velvet/60">
                     {room?.nom}
                   </div>
                   <div className="mt-1 flex items-baseline justify-between gap-2">
@@ -103,7 +113,7 @@ export function FallbackGallery2D({
                       {product.prixIndicatif}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#14110F]/80">
+                  <p className="mt-2 text-sm leading-relaxed text-velvet/80">
                     {product.descriptionCourte}
                   </p>
 
@@ -111,19 +121,24 @@ export function FallbackGallery2D({
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
-                      className="min-h-[42px] flex-1 rounded-full border border-[#14110F]/20 px-4 py-2 text-xs font-medium transition-colors hover:border-[#14110F]"
+                      className="min-h-[42px] flex-1 rounded-full border border-velvet/20 px-4 py-2 text-xs font-medium transition-colors hover:border-velvet"
                     >
                       Détails
                     </button>
-                    <a
-                      href={product.lienAffiliation}
-                      target="_blank"
-                      rel="noopener sponsored"
-                      className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#14110F] px-4 py-2 text-xs font-medium text-[#F3EBDD] transition-colors hover:bg-[#C8A96A] hover:text-[#14110F]"
-                    >
-                      <span>{SHOP_CONFIG.textes.boutonAchat}</span>
-                      <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
-                    </a>
+                    {primaryAction && (
+                      <a
+                        href={primaryAction.href}
+                        target={primaryAction.target}
+                        rel={primaryAction.rel}
+                        className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full bg-velvet px-4 py-2 text-xs font-medium text-cream transition-colors hover:bg-gold hover:text-velvet"
+                      >
+                        <span className="truncate">{primaryAction.label}</span>
+                        <ActionIcon
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5 shrink-0"
+                        />
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>
@@ -131,9 +146,11 @@ export function FallbackGallery2D({
           })}
         </div>
 
-        <footer className="mt-12 text-center text-xs text-[#14110F]/65">
-          {SHOP_CONFIG.textes.mentionLegaleAffiliation}
-        </footer>
+        {hasAffiliation && shop.textes.mentionLegaleAffiliation && (
+          <footer className="mt-12 text-center text-xs text-velvet/65">
+            {shop.textes.mentionLegaleAffiliation}
+          </footer>
+        )}
       </div>
     </main>
   );

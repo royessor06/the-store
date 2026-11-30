@@ -1,16 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
 import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
 import * as THREE from 'three';
-import { SHOP_CONFIG } from '../../config/shop';
-import type { NavigationViewId, Product } from '../../types/shop';
-import type { DevicePerfProfile } from '../../utils/devicePerf';
+import type { NavigationViewId, Product, ShopDefinition } from '../types/shop';
+import type { DevicePerfProfile } from './devicePerf';
+import { getEngineMaterials } from './sharedResources';
 import { Hall } from './Hall';
-import { Room } from './Room';
+import { RoomTemplate } from './RoomTemplate';
 import { CameraRig } from './CameraRig';
 
-interface SceneProps {
+interface EngineProps {
+  shop: ShopDefinition;
   products: Product[];
   activeView: NavigationViewId;
   selectedProduct: Product | null;
@@ -23,12 +24,6 @@ interface SceneProps {
   onContextLost: () => void;
 }
 
-/**
- * Pilote le mode frameloop="demand" :
- * - Maintient une rotation douce des produits quand la scène est active et visible
- * - Met automatiquement en pause les rendus lorsque l'onglet est caché,
- *   que l'écran d'accueil masque la scène ou que prefers-reduced-motion est actif.
- */
 function DemandAnimator({
   active,
   isLowPerf,
@@ -37,18 +32,15 @@ function DemandAnimator({
   isLowPerf: boolean;
 }) {
   const { invalidate } = useThree();
-  const [elapsedAcc, setElapsedAcc] = useState(0);
+  const elapsedAccRef = useRef(0);
 
   useFrame((_, delta) => {
     if (!active) return;
-    // Sur appareil modeste, cadence d'animation douce ~30 fps pour ménager le GPU
     if (isLowPerf) {
-      const next = elapsedAcc + delta;
-      if (next >= 1 / 30) {
-        setElapsedAcc(0);
+      elapsedAccRef.current += delta;
+      if (elapsedAccRef.current >= 1 / 30) {
+        elapsedAccRef.current = 0;
         invalidate();
-      } else {
-        setElapsedAcc(next);
       }
     } else {
       invalidate();
@@ -65,11 +57,12 @@ function DemandAnimator({
 }
 
 /**
- * Scène 3D principale de la galerie virtuelle.
- * Gère l'éclairage adaptatif, l'environnement HDR procédural,
- * les ombres de contact, le brouillard léger et le post-traitement conditionnel.
+ * Moteur 3D principal ("Engine") :
+ * Utilise RoomTemplate, les matériaux, l'ambiance lumineuse et le brouillard
+ * directement depuis ShopDefinition.
  */
-export function Scene({
+export function Engine({
+  shop,
   products,
   activeView,
   selectedProduct,
@@ -80,8 +73,13 @@ export function Scene({
   onClearSelection,
   onHoverProduct,
   onContextLost,
-}: SceneProps) {
+}: EngineProps) {
   const [tabHidden, setTabHidden] = useState(false);
+
+  const materials = useMemo(
+    () => getEngineMaterials(shop.palette, shop.materiaux),
+    [shop.palette, shop.materiaux],
+  );
 
   useEffect(() => {
     const onVisibility = () => setTabHidden(document.hidden);
@@ -98,12 +96,17 @@ export function Scene({
         frameloop="demand"
         dpr={[1, perf.maxDpr]}
         shadows={!perf.isLowPerf}
-        camera={{ fov: 46, near: 0.1, far: 90, position: SHOP_CONFIG.hallCamera.position }}
+        camera={{
+          fov: 46,
+          near: 0.1,
+          far: 90,
+          position: shop.hallCamera.position,
+        }}
         gl={{
           antialias: !perf.isSoftwareGl,
           powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.05,
+          toneMappingExposure: shop.ambianceLumineuse.exposition,
         }}
         onCreated={({ gl }) => {
           gl.domElement.addEventListener(
@@ -121,11 +124,16 @@ export function Scene({
           }
         }}
       >
-        {/* Couleur de fond et brouillard atmosphérique léger assortis au beige crème */}
-        <color attach="background" args={['#EFE6D6']} />
-        <fog attach="fog" args={['#EFE6D6', 20, 48]} />
+        <color attach="background" args={[shop.brouillard.couleur]} />
+        <fog
+          attach="fog"
+          args={[
+            shop.brouillard.couleur,
+            shop.brouillard.debut,
+            shop.brouillard.fin,
+          ]}
+        />
 
-        {/* Environnement studio procédural (sans fichier HDR externe) */}
         <Environment resolution={128} frames={1}>
           <Lightformer
             form="ring"
@@ -138,7 +146,7 @@ export function Scene({
           <Lightformer
             form="rect"
             intensity={1.1}
-            color="#F3EBDD"
+            color={shop.palette.beigeCreme}
             position={[8, 4, 8]}
             rotation={[0, -Math.PI / 4, 0]}
             scale={[8, 4, 1]}
@@ -146,43 +154,46 @@ export function Scene({
           <Lightformer
             form="rect"
             intensity={0.85}
-            color="#E8C4C4"
+            color={shop.palette.rosePoudre}
             position={[-8, 3, -6]}
             rotation={[0, Math.PI / 3, 0]}
             scale={[6, 4, 1]}
           />
         </Environment>
 
-        {/* Éclairage principal doux (chaud/froid) */}
-        <hemisphereLight args={['#FFF7E8', '#C9B99F', 0.85]} />
+        <hemisphereLight
+          args={[
+            shop.ambianceLumineuse.couleurCiel,
+            shop.ambianceLumineuse.couleurSol,
+            shop.ambianceLumineuse.intensiteGlobale,
+          ]}
+        />
         <directionalLight
           position={[8, 14, 6]}
-          intensity={1.25}
-          color="#FFF3DC"
+          intensity={shop.ambianceLumineuse.intensiteCle}
+          color={shop.ambianceLumineuse.couleurCle}
           castShadow={!perf.isLowPerf}
           shadow-mapSize-width={1024}
           shadow-mapSize-height={1024}
           shadow-camera-near={1}
           shadow-camera-far={42}
-          shadow-camera-left={-22}
-          shadow-camera-right={22}
-          shadow-camera-top={22}
-          shadow-camera-bottom={-22}
+          shadow-camera-left={-24}
+          shadow-camera-right={24}
+          shadow-camera-top={24}
+          shadow-camera-bottom={-24}
           shadow-bias={-0.0005}
         />
 
-        {/* Lumière d'appoint chaude sur l'arbre central (désactivée en mode allégé) */}
         {!perf.isLowPerf && (
           <pointLight
             position={[0, 5.2, 0]}
             intensity={14}
             distance={18}
             decay={2}
-            color="#FFEBC2"
+            color={shop.ambianceLumineuse.couleurCle}
           />
         )}
 
-        {/* Ombres de contact réalistes sur appareils performants */}
         {!perf.isLowPerf && (
           <ContactShadows
             position={[0, 0.005, 0]}
@@ -192,19 +203,26 @@ export function Scene({
             far={4.5}
             resolution={256}
             frames={1}
-            color="#14110F"
+            color={shop.palette.noirVelours}
           />
         )}
 
-        {/* Hall central */}
-        <Hall isLowPerf={perf.isLowPerf} />
+        <Hall
+          isLowPerf={perf.isLowPerf}
+          palette={shop.palette}
+          materiaux={shop.materiaux}
+          materials={materials}
+          roomCount={shop.salles.length}
+        />
 
-        {/* 4 Salles thématiques pilotées par src/config/shop.ts */}
-        {SHOP_CONFIG.salles.map((room) => (
-          <Room
+        {shop.salles.map((room) => (
+          <RoomTemplate
             key={room.id}
             room={room}
             products={products.filter((p) => p.salle === room.id)}
+            palette={shop.palette}
+            fontSerif={shop.typographies.titres}
+            materials={materials}
             selectedProductId={selectedProduct?.id ?? null}
             hoveredProductId={hoveredProductId}
             isLowPerf={perf.isLowPerf}
@@ -214,18 +232,17 @@ export function Scene({
           />
         ))}
 
-        {/* Contrôleur de caméra sans déplacement libre */}
         <CameraRig
+          hallCamera={shop.hallCamera}
+          rooms={shop.salles}
           activeView={activeView}
           selectedProduct={selectedProduct}
           prefersReducedMotion={perf.prefersReducedMotion}
           isMobile={perf.isMobile}
         />
 
-        {/* Cadence à la demande pour les rotations lentes */}
         <DemandAnimator active={shouldAnimateIdle} isLowPerf={perf.isLowPerf} />
 
-        {/* Post-traitement léger désactivé automatiquement sur appareils modestes */}
         {!perf.isLowPerf && !perf.prefersReducedMotion && (
           <EffectComposer multisampling={0}>
             <Bloom

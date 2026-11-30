@@ -25,11 +25,9 @@ export function detectDevicePerf(): DevicePerfProfile {
     };
   }
 
-  // Vérification de prefers-reduced-motion
   const prefersReducedMotion =
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
-  // Vérification WebGL et détection de rendu logiciel (SwiftShader, llvmpipe, etc.)
   let webglAvailable = false;
   let isSoftwareGl = false;
 
@@ -55,7 +53,6 @@ export function detectDevicePerf(): DevicePerfProfile {
     webglAvailable = false;
   }
 
-  // Détection d'appareil modeste selon les critères hardwareConcurrency, deviceMemory et largeur d'écran
   const cores = navigator.hardwareConcurrency ?? 8;
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
   const screenWidth = window.innerWidth;
@@ -64,7 +61,6 @@ export function detectDevicePerf(): DevicePerfProfile {
   const isLowPerf =
     isSoftwareGl || cores <= 4 || memory <= 4 || screenWidth < 640;
 
-  // Plafonnement du pixel ratio : 1 sur rendu logiciel, 1.5 en mode allégé, 2 maximum sinon
   const maxDpr = isSoftwareGl ? 1 : isLowPerf ? 1.5 : 2;
 
   return {

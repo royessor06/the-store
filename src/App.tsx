@@ -1,28 +1,59 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import rawProducts from './config/products.json';
-import { Scene } from './components/three/Scene';
-import { CatalogOverlay } from './components/ui/CatalogOverlay';
-import { CustomCursor } from './components/ui/CustomCursor';
-import { FallbackGallery2D } from './components/ui/FallbackGallery2D';
-import { Header } from './components/ui/Header';
-import { Loader } from './components/ui/Loader';
-import { NavBar } from './components/ui/NavBar';
-import { ProductPanel } from './components/ui/ProductPanel';
-import { SeoProductList } from './components/ui/SeoProductList';
-import type { NavigationViewId, Product } from './types/shop';
-import { ambientAudio } from './utils/ambientAudio';
-import { detectDevicePerf, type DevicePerfProfile } from './utils/devicePerf';
-
-const PRODUCTS: Product[] = rawProducts as Product[];
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react';
+import { Engine } from './engine/Engine';
+import { ambientAudio } from './engine/ambientAudio';
+import { detectDevicePerf, type DevicePerfProfile } from './engine/devicePerf';
+import { loadShopFromSearch } from './shops/registry';
+import { CatalogOverlay } from './ui/CatalogOverlay';
+import { ConfigErrorScreen } from './ui/ConfigErrorScreen';
+import { CustomCursor } from './ui/CustomCursor';
+import { FallbackGallery2D } from './ui/FallbackGallery2D';
+import { Header } from './ui/Header';
+import { NavBar } from './ui/NavBar';
+import { ProductPanel } from './ui/ProductPanel';
+import { SeoProductList } from './ui/SeoProductList';
+import { ShopLoader } from './ui/ShopLoader';
+import { useDocumentSeo } from './ui/useDocumentSeo';
+import type { NavigationViewId, Product, ShopDefinition } from './types/shop';
 
 /**
- * Composant racine de la boutique virtuelle 3D :
- * - Détecte les capacités WebGL / performances de l'appareil
- * - Orchestre la navigation par points de vue (Accueil, 4 salles, Tous les produits)
- * - Gère le zoom produit suivi de l'ouverture de la fiche latérale/mobile
- * - Assure la navigation clavier et le repli 2D accessible sans WebGL
+ * Orchestrateur principal THE STORE :
+ * charge et valide la boutique depuis l'URL (?shop=<id>), applique le thème,
+ * puis relie les couches données (src/shops), moteur 3D (src/engine) et UI (src/ui).
  */
 export default function App() {
+  const loadResult = useMemo(
+    () => loadShopFromSearch(window.location.search),
+    [],
+  );
+
+  useDocumentSeo(loadResult.ok ? loadResult.shop : null);
+
+  if (!loadResult.ok) {
+    return (
+      <ConfigErrorScreen
+        shopId={loadResult.shopId}
+        errors={loadResult.errors}
+      />
+    );
+  }
+
+  return <StorefrontExperience shop={loadResult.shop} />;
+}
+
+interface StorefrontExperienceProps {
+  shop: ShopDefinition;
+}
+
+function StorefrontExperience({ shop }: StorefrontExperienceProps) {
+  const products = shop.produits;
+
   const [perf, setPerf] = useState<DevicePerfProfile>(() => detectDevicePerf());
   const [entered, setEntered] = useState(false);
   const [activeView, setActiveView] = useState<NavigationViewId>('accueil');
@@ -35,7 +66,21 @@ export default function App() {
 
   const panelTimerRef = useRef<number | null>(null);
 
-  // Mise à jour réactive de isMobile lors du redimensionnement
+  const themeVars = useMemo(
+    () =>
+      ({
+        '--color-cream': shop.palette.beigeCreme,
+        '--color-gold': shop.palette.orDoux,
+        '--color-velvet': shop.palette.noirVelours,
+        '--color-blush': shop.palette.rosePoudre,
+        '--color-sand': shop.palette.sableClair,
+        '--color-stone': shop.palette.pierreChaude,
+        '--font-serif': shop.typographies.titres,
+        '--font-sans': shop.typographies.interface,
+      }) as CSSProperties,
+    [shop],
+  );
+
   useEffect(() => {
     const onResize = () => {
       setPerf((prev) => ({
@@ -47,7 +92,6 @@ export default function App() {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // Synchronisation de l'état plein écran
   useEffect(() => {
     const onFsChange = () => {
       setIsFullscreen(Boolean(document.fullscreenElement));
@@ -56,7 +100,6 @@ export default function App() {
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
-  // Nettoyage des minuteries au démontage
   useEffect(() => {
     return () => {
       if (panelTimerRef.current) {
@@ -95,8 +138,12 @@ export default function App() {
       setCameraProduct(product);
       ambientAudio.playChime(1.25);
 
-      // En 3D, la caméra se rapproche d'abord puis la fiche s'ouvre en douceur
-      if (alreadyOpen || perf.prefersReducedMotion || !perf.webglAvailable || webglLost) {
+      if (
+        alreadyOpen ||
+        perf.prefersReducedMotion ||
+        !perf.webglAvailable ||
+        webglLost
+      ) {
         setPanelProduct(product);
       } else {
         setPanelProduct(null);
@@ -108,13 +155,11 @@ export default function App() {
     [panelProduct, perf.prefersReducedMotion, perf.webglAvailable, webglLost],
   );
 
-  // Produits de la salle active pour la navigation précédent/suivant
   const roomProducts = useMemo(() => {
     if (!panelProduct) return [];
-    return PRODUCTS.filter((p) => p.salle === panelProduct.salle);
-  }, [panelProduct]);
+    return products.filter((p) => p.salle === panelProduct.salle);
+  }, [panelProduct, products]);
 
-  // Navigation clavier globale (Échap, Flèches Gauche/Droite)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -172,17 +217,20 @@ export default function App() {
   const canRender3D = perf.webglAvailable && !webglLost;
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#F3EBDD] text-[#14110F]">
-      {/* Écran d'accueil + barre de progression useProgress */}
-      <Loader
+    <div
+      style={themeVars}
+      className="relative h-screen w-screen overflow-hidden bg-cream text-velvet"
+    >
+      <ShopLoader
+        shop={shop}
         entered={entered}
         webglAvailable={canRender3D}
         prefersReducedMotion={perf.prefersReducedMotion}
         onEnter={() => setEntered(true)}
       />
 
-      {/* En-tête discret */}
       <Header
+        shop={shop}
         soundEnabled={soundEnabled}
         isFullscreen={isFullscreen}
         onToggleSound={handleToggleSound}
@@ -190,10 +238,10 @@ export default function App() {
         onGoHome={() => handleSelectView('accueil')}
       />
 
-      {/* Scène 3D principale ou galerie 2D de secours si WebGL indisponible */}
       {canRender3D ? (
-        <Scene
-          products={PRODUCTS}
+        <Engine
+          shop={shop}
+          products={products}
           activeView={activeView}
           selectedProduct={cameraProduct}
           hoveredProductId={hoveredProductId}
@@ -207,7 +255,8 @@ export default function App() {
       ) : (
         <div className="h-full w-full overflow-y-auto">
           <FallbackGallery2D
-            products={PRODUCTS}
+            shop={shop}
+            products={products}
             activeView={activeView}
             onSelectView={handleSelectView}
             onSelectProduct={handleSelectProduct}
@@ -215,8 +264,8 @@ export default function App() {
         </div>
       )}
 
-      {/* Barre flottante de navigation par points de vue */}
       <NavBar
+        shop={shop}
         activeView={activeView}
         hasSelectedProduct={Boolean(panelProduct)}
         isLowPerf={perf.isLowPerf}
@@ -224,19 +273,19 @@ export default function App() {
         onSelectView={handleSelectView}
       />
 
-      {/* Vue catalogue « Tous les produits » */}
       {canRender3D && (
         <CatalogOverlay
+          shop={shop}
           isOpen={activeView === 'tous'}
-          products={PRODUCTS}
+          products={products}
           prefersReducedMotion={perf.prefersReducedMotion}
           onClose={() => setActiveView('accueil')}
           onInspectIn3D={handleSelectProduct}
         />
       )}
 
-      {/* Fiche produit latérale (desktop) / tiroir bas (mobile) */}
       <ProductPanel
+        shop={shop}
         product={panelProduct}
         roomProducts={roomProducts}
         isMobile={perf.isMobile}
@@ -245,14 +294,12 @@ export default function App() {
         onSelectProduct={handleSelectProduct}
       />
 
-      {/* Curseur personnalisé sur ordinateur uniquement */}
       <CustomCursor
         isHoveringProduct={Boolean(hoveredProductId)}
         enabled={entered && canRender3D && !perf.prefersReducedMotion}
       />
 
-      {/* Liste sémantique cachée pour le référencement SEO */}
-      <SeoProductList products={PRODUCTS} />
+      <SeoProductList shop={shop} products={products} />
     </div>
   );
 }

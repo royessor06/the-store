@@ -1,6 +1,6 @@
 /**
  * Synthétiseur d'ambiance sonore minimaliste via Web Audio API.
- * Génère une nappe harmonique douce et chaleureuse sans aucun fichier audio externe.
+ * Génère une nappe harmonique douce sans aucun fichier audio externe.
  */
 
 class AmbientSoundEngine {
@@ -29,12 +29,10 @@ class AmbientSoundEngine {
 
     const now = this.ctx.currentTime;
 
-    // Gain principal avec fondu d'entrée progressif
     const master = this.ctx.createGain();
     master.gain.setValueAtTime(0.0001, now);
     master.gain.exponentialRampToValueAtTime(0.055, now + 1.8);
 
-    // Filtre passe-bas velouté pour adoucir les harmoniques
     const filter = this.ctx.createBiquadFilter();
     filter.type = 'lowpass';
     filter.frequency.setValueAtTime(420, now);
@@ -43,7 +41,6 @@ class AmbientSoundEngine {
     filter.connect(master);
     master.connect(this.ctx.destination);
 
-    // Accord chaleureux en Ré majeur 9 (D3, A3, E4, F#4)
     const freqs = [146.83, 220.0, 329.63, 369.99];
     const oscs: OscillatorNode[] = [];
 
@@ -62,7 +59,6 @@ class AmbientSoundEngine {
       oscs.push(osc);
     });
 
-    // Modulation très lente de la fréquence de coupure (respiration)
     const lfo = this.ctx.createOscillator();
     const lfoGain = this.ctx.createGain();
     lfo.type = 'sine';

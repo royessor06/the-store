@@ -1,11 +1,22 @@
 @import "tailwindcss";
 
-/* Variables de thème issues de la palette de la boutique */
+/* Jetons de thème dynamiques THE STORE (surchargés par boutique sur le conteneur racine) */
+@theme {
+  --color-cream: #f3ebdd;
+  --color-gold: #c8a96a;
+  --color-velvet: #14110f;
+  --color-blush: #e8c4c4;
+  --color-sand: #eae0cf;
+  --color-stone: #dfd2bc;
+}
+
 :root {
   --color-cream: #f3ebdd;
   --color-gold: #c8a96a;
   --color-velvet: #14110f;
   --color-blush: #e8c4c4;
+  --color-sand: #eae0cf;
+  --color-stone: #dfd2bc;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }

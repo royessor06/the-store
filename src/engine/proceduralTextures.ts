@@ -1,18 +1,21 @@
 import * as THREE from 'three';
+import type { ShopPalette } from '../types/shop';
 
 /**
- * Générateur de textures procédurales mises en cache (sol travertin,
+ * Générateur de textures procédurales mises en cache (sol minéral,
  * ombre de contact radiale, panneau produit texturé haute netteté).
- * Aucun fichier image externe n'est requis.
+ * Piloté par la palette de la boutique active.
  */
 
-let cachedMarbleFloor: THREE.CanvasTexture | null = null;
+const floorTextureCache = new Map<string, THREE.CanvasTexture>();
 let cachedContactShadow: THREE.CanvasTexture | null = null;
 const productTextureCache = new Map<string, THREE.CanvasTexture>();
 
-/** Texture procédurale de sol en pierre crème / travertin poli avec joints subtils */
-export function getMarbleFloorTexture(): THREE.CanvasTexture {
-  if (cachedMarbleFloor) return cachedMarbleFloor;
+/** Texture procédurale de sol en pierre/dalles avec joints issus de la palette */
+export function getMarbleFloorTexture(palette: ShopPalette): THREE.CanvasTexture {
+  const key = `${palette.sableClair}_${palette.orDoux}_${palette.noirVelours}`;
+  const cached = floorTextureCache.get(key);
+  if (cached) return cached;
 
   const size = 512;
   const canvas = document.createElement('canvas');
@@ -21,11 +24,9 @@ export function getMarbleFloorTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d');
 
   if (ctx) {
-    // Fond pierre chaude beige crème
-    ctx.fillStyle = '#EAE0CF';
+    ctx.fillStyle = palette.sableClair;
     ctx.fillRect(0, 0, size, size);
 
-    // Veines minérales subtiles
     for (let i = 0; i < 42; i++) {
       ctx.beginPath();
       const startY = (i * 37) % size;
@@ -44,7 +45,6 @@ export function getMarbleFloorTexture(): THREE.CanvasTexture {
       ctx.stroke();
     }
 
-    // Quadrillage discret de dalles de galerie
     ctx.strokeStyle = 'rgba(200, 169, 106, 0.16)';
     ctx.lineWidth = 2;
     const step = size / 2;
@@ -68,11 +68,11 @@ export function getMarbleFloorTexture(): THREE.CanvasTexture {
   texture.repeat.set(16, 16);
   texture.anisotropy = 4;
 
-  cachedMarbleFloor = texture;
+  floorTextureCache.set(key, texture);
   return texture;
 }
 
-/** Ombre de contact douce radiale utilisée sous les socles (très économique en GPU) */
+/** Ombre de contact douce radiale utilisée sous les socles */
 export function getContactShadowTexture(): THREE.CanvasTexture {
   if (cachedContactShadow) return cachedContactShadow;
 
@@ -106,15 +106,19 @@ export function getContactShadowTexture(): THREE.CanvasTexture {
 
 /**
  * Construit une texture 3D haute netteté pour un panneau produit (billboard),
- * à partir de son URL d'image (SVG data-URI ou image locale/externe).
+ * aux couleurs de la boutique active.
  */
 export function getProductPanelTexture(
   id: string,
   imageSrc: string,
   nom: string,
   prix: string,
+  palette: ShopPalette,
+  fontSerif = '"Cormorant Garamond", Georgia, serif',
+  onTextureReady?: () => void,
 ): THREE.CanvasTexture {
-  const cached = productTextureCache.get(id);
+  const key = `${id}_${palette.beigeCreme}_${palette.orDoux}_${palette.noirVelours}_${imageSrc.slice(0, 32)}`;
+  const cached = productTextureCache.get(key);
   if (cached) return cached;
 
   const width = 512;
@@ -127,41 +131,36 @@ export function getProductPanelTexture(
   const drawFrame = (img?: HTMLImageElement) => {
     if (!ctx) return;
 
-    // Fond crème chaud
-    ctx.fillStyle = '#F3EBDD';
+    ctx.fillStyle = palette.beigeCreme;
     ctx.fillRect(0, 0, width, height);
 
     if (img) {
-      // Zone image (cadre supérieur)
       const pad = 26;
       const imgW = width - pad * 2;
       const imgH = height - 122;
       ctx.drawImage(img, pad, pad, imgW, imgH);
     } else {
-      // Dégradé élégant en attente / repli
       const grad = ctx.createLinearGradient(0, 0, width, height);
-      grad.addColorStop(0, '#E8C4C4');
-      grad.addColorStop(1, '#DFD2BC');
+      grad.addColorStop(0, palette.rosePoudre);
+      grad.addColorStop(1, palette.pierreChaude);
       ctx.fillStyle = grad;
       ctx.fillRect(26, 26, width - 52, height - 122);
     }
 
-    // Liseré or doux
-    ctx.strokeStyle = '#C8A96A';
+    ctx.strokeStyle = palette.orDoux;
     ctx.lineWidth = 4;
     ctx.strokeRect(18, 18, width - 36, height - 36);
 
-    // Cartouche typographique en bas du panneau
-    ctx.fillStyle = '#14110F';
+    ctx.fillStyle = palette.noirVelours;
     ctx.fillRect(26, height - 92, width - 52, 66);
 
-    ctx.fillStyle = '#F3EBDD';
-    ctx.font = '600 22px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = palette.beigeCreme;
+    ctx.font = `600 22px ${fontSerif}`;
     ctx.textBaseline = 'middle';
     const label = nom.length > 26 ? `${nom.slice(0, 24)}…` : nom;
     ctx.fillText(label, 42, height - 59);
 
-    ctx.fillStyle = '#C8A96A';
+    ctx.fillStyle = palette.orDoux;
     ctx.font = '500 18px "Inter", sans-serif';
     ctx.textAlign = 'right';
     ctx.fillText(prix, width - 42, height - 59);
@@ -174,15 +173,15 @@ export function getProductPanelTexture(
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 4;
 
-  // Chargement asynchrone de l'image source dans le canvas
   const img = new Image();
   img.crossOrigin = 'anonymous';
   img.onload = () => {
     drawFrame(img);
     texture.needsUpdate = true;
+    onTextureReady?.();
   };
   img.src = imageSrc;
 
-  productTextureCache.set(id, texture);
+  productTextureCache.set(key, texture);
   return texture;
 }
