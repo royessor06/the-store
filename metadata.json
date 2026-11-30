@@ -1,0 +1,6 @@
+{
+  "name": "---__-JE NE SAIS PAS QUOI PRENDRE-__---",
+  "description": "Objets choisis, rêves d'ambiance — Galerie boutique virtuelle en 3D pour explorer des pièces d'intérieur curatées.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

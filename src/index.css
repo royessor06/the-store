@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Variables de thème issues de la palette de la boutique */
+:root {
+  --color-cream: #f3ebdd;
+  --color-gold: #c8a96a;
+  --color-velvet: #14110f;
+  --color-blush: #e8c4c4;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-velvet);
+    overflow-x: hidden;
+  }
+
+  /* Désactivation du zoom pincement et du rebond sur mobile pour la scène 3D */
+  .canvas-touch-lock {
+    touch-action: none;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Curseur personnalisé actif uniquement sur appareil à pointeur fin */
+@media (pointer: fine) {
+  .custom-cursor-active,
+  .custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Respect strict de prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
